@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="WTF Practical 4">
+  <meta name="description" content="Interactive ShopEase store using JavaScript DOM and events">
+  <title>ShopEase | Practical 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>🛍️ ShopEase</h1>
+    <nav><a href="#home">Home</a><a href="#products">Products</a><a href="#cart">My Cart</a></nav>
+    <button id="themeBtn">🌙 Theme</button>
+  </header>
+
+  <main id="home">
+    <section class="welcome">
+      <div>
+        <p class="tag">EVERYDAY FINDS, MADE EASY</p>
+        <h2>Find something<br><span>you’ll love.</span></h2>
+        <p>Simple picks for your everyday life.</p>
+        <a class="shopBtn" href="#products">Explore products</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="Modern clothing store">
+    </section>
+
+    <section id="products">
+      <div class="heading">
+        <div>
+          <p class="tag">OUR COLLECTION</p>
+          <h2>Popular products</h2>
+        </div>
+        <select id="category">
+          <option value="all">All products</option>
+          <option value="tech">Technology</option>
+          <option value="style">Lifestyle</option>
+          <option value="home">Home</option>
+        </select>
+      </div>
+      <input id="search" type="text" placeholder="Search products...">
+      <p id="message" aria-live="polite">Tip: double-click a product image to save it as a favourite.</p>
+      <div class="products">
+        <article class="card" data-category="tech">
+          <img class="productImg" src="images/headphone.jpg" alt="Headphones">
+          <h3>Wireless Headphones</h3>
+          <p>₹1,499</p><button class="addBtn" data-name="Wireless Headphones" data-price="1499">Add to cart</button>
+        </article>
+        <article class="card" data-category="style">
+          <img class="productImg" src="images/watch.jpg" alt="Wrist watch">
+          <h3>Classic Watch</h3>
+          <p>₹999</p><button class="addBtn" data-name="Classic Watch" data-price="999">Add to cart</button>
+        </article>
+        <article class="card" data-category="home">
+          <img class="productImg" src="images/lamp.jpg" alt="Desk lamp">
+          <h3>Modern Lamp</h3>
+          <p>₹799</p><button class="addBtn" data-name="Modern Lamp" data-price="799">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="cart">
+      <h2>Your cart <span id="count">(0)</span></h2>
+      <ul id="cartList">
+        <li id="empty">Your cart is empty. Add a product!</li>
+      </ul>
+      <h3 id="total">Total: ₹0</h3>
+    </section>
+  </main>
+
+  <div id="preview" class="preview"><button id="closePreview">✕</button><img id="bigImage" alt="Product preview"></div>
+  <footer>Made with HTML, CSS & JavaScript | WTF Practical 4</footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
